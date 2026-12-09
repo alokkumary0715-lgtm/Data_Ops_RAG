@@ -1,36 +1,20 @@
 
 import chromadb
 
-
 CHROMA_PATH = "./chroma_db"
 COLLECTION_NAME = "dataops_knowledge"
 
 
 def get_collection():
-    """
-    Create or retrieve the persistent ChromaDB collection.
-    """
+    client = chromadb.PersistentClient(path=CHROMA_PATH)
 
-    client = chromadb.PersistentClient(
-        path=CHROMA_PATH
-    )
-
-    collection = client.get_or_create_collection(
+    return client.get_or_create_collection(
         name=COLLECTION_NAME,
         metadata={"hnsw:space": "cosine"}
     )
 
-    return collection
 
-
-def store_chunks(
-    chunks: list[dict],
-    embeddings: list[list[float]]
-):
-    """
-    Store chunk content, embeddings and metadata.
-    """
-
+def store_chunks(chunks: list[dict], embeddings: list[list[float]]):
     if len(chunks) != len(embeddings):
         raise ValueError("Chunks and embeddings count mismatch")
 
@@ -39,28 +23,45 @@ def store_chunks(
 
     collection = get_collection()
 
-    ids = [
-        chunk["metadata"]["chunk_id"]
+    # Group chunks by source document
+    sources = set(
+        chunk["metadata"]["source"]
         for chunk in chunks
-    ]
-
-    documents = [
-        chunk["content"]
-        for chunk in chunks
-    ]
-
-    metadatas = [
-        chunk["metadata"]
-        for chunk in chunks
-    ]
-
-    collection.upsert(
-        ids=ids,
-        documents=documents,
-        embeddings=embeddings,
-        metadatas=metadatas
     )
 
-    print(f"Successfully indexed {len(chunks)} chunks")
+    for source in sources:
 
-    print("Total records in collection:", collection.count())
+        source_chunks = [
+            chunk for chunk in chunks
+            if chunk["metadata"]["source"] == source
+        ]
+
+        source_embeddings = [
+            embeddings[chunks.index(chunk)]
+            for chunk in source_chunks
+        ]
+
+        # Remove old chunks belonging to this source
+        collection.delete(
+            where={"source": source}
+        )
+
+        # Insert latest chunks
+        collection.add(
+            ids=[
+                chunk["metadata"]["chunk_id"]
+                for chunk in source_chunks
+            ],
+            documents=[
+                chunk["content"]
+                for chunk in source_chunks
+            ],
+            metadatas=[
+                chunk["metadata"]
+                for chunk in source_chunks
+            ],
+            embeddings=source_embeddings
+        )
+
+    print("Successfully indexed documents:", len(sources))
+    print("Total stored chunks:", collection.count())

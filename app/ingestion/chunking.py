@@ -1,5 +1,6 @@
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from app.ingestion.document_hash import calculate_content_hash
 import hashlib
 
 
@@ -35,6 +36,9 @@ def chunk_documents(
         content = document["content"]
         metadata = document["metadata"]
 
+        # Hash the complete original document
+        document_hash = calculate_content_hash(content)
+
         text_chunks = splitter.split_text(content)
 
         for index, chunk in enumerate(text_chunks):
@@ -43,10 +47,9 @@ def chunk_documents(
                 **metadata,
                 "chunk_index": index,
                 "chunk_id": create_chunk_id(
-                    metadata["source"],
-                    index,
-                    chunk
-                )
+                    metadata["source"], index, chunk
+                ),
+                "content_hash": document_hash
             }
 
             all_chunks.append({
