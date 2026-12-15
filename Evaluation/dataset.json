@@ -1,0 +1,57 @@
+
+[
+  {
+    "id": 1,
+    "question": "How do I configure Kubernetes autoscaling?",
+    "expected_answer": "The knowledge base does not contain sufficient information about Kubernetes autoscaling.",
+    "expected_source": null,
+    "generated_answer": "Insufficient information in the knowledge base to answer this question reliably.",
+    "retrieved_context": [],
+    "abstained": true
+  },
+  {
+    "id": 2,
+    "question": "What causes PostgreSQL connection timeouts?",
+    "expected_answer": "Possible causes include database overload, network connectivity problems, and connection pool exhaustion.",
+    "expected_source": "postgresql_troubleshooting.md",
+    "generated_answer": "",
+    "retrieved_context": [],
+    "abstained": false
+  },
+  {
+    "id": 3,
+    "question": "What causes Spark data skew?",
+    "expected_answer": "Uneven key distribution can cause some Spark partitions to contain significantly more data than others, resulting in slow tasks.",
+    "expected_source": "spark_data_skew.md",
+    "generated_answer": "",
+    "retrieved_context": [],
+    "abstained": false
+  },
+  {
+    "id": 4,
+    "question": "How can Kafka consumer lag be reduced?",
+    "expected_answer": "Monitor consumer throughput, identify slow processing, optimize consumers, and scale consumer instances where appropriate.",
+    "expected_source": "kafka_consumer_lag.md",
+    "generated_answer": "",
+    "retrieved_context": [],
+    "abstained": false
+  },
+  {
+    "id": 5,
+    "question": "How can PostgreSQL slow queries be investigated?",
+    "expected_answer": "Inspect query execution plans, identify missing indexes, and optimize expensive queries.",
+    "expected_source": "postgresql_slow_query.md",
+    "generated_answer": "",
+    "retrieved_context": [],
+    "abstained": false
+  },
+  {
+    "id": 6,
+    "question": "What causes data quality failures in pipelines?",
+    "expected_answer": "Common causes include null values, duplicate records, schema changes, incomplete source data, and incorrect transformations.",
+    "expected_source": "data_quality_failure.md",
+    "generated_answer": "",
+    "retrieved_context": [],
+    "abstained": false
+  }
+]

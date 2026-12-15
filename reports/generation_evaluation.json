@@ -1,0 +1,34 @@
+{
+    "evaluated_at": "2026-12-14T21:58:06.828036+00:00",
+    "total_records": 6,
+    "evaluated_records": 1,
+    "skipped_records": 5,
+    "skipped_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+    ],
+    "summary": {
+        "faithfulness": 1.0,
+        "relevance": 1.0,
+        "correctness": 1.0,
+        "citation_accuracy": 1.0
+    },
+    "abstention_accuracy": 1.0,
+    "overall_score": 1.0,
+    "results": [
+        {
+            "id": 1,
+            "question": "How do I configure Kubernetes autoscaling?",
+            "scores": {
+                "faithfulness": 1,
+                "relevance": 1,
+                "correctness": 1,
+                "citation_accuracy": 1
+            },
+            "average_score": 1.0
+        }
+    ]
+}

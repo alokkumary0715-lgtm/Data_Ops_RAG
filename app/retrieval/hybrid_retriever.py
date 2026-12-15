@@ -1,4 +1,3 @@
-
 import re
 
 from rank_bm25 import BM25Okapi
@@ -81,6 +80,20 @@ def search_hybrid(
                 + 1 / (rank_constant + rank)
             )
 
+    # Diagnostic lookups
+    bm25_score_lookup = {
+        ids[index]: float(bm25_scores[index])
+        for index in range(len(ids))
+    }
+
+    vector_distance_lookup = {
+        result_id: float(distance)
+        for result_id, distance in zip(
+            vector_results["ids"][0],
+            vector_results["distances"][0]
+        )
+    }
+
     # D. Sort combined results
     ranked_ids = sorted(
         rrf_scores,
@@ -102,7 +115,9 @@ def search_hybrid(
         final_results.append({
             "content": doc,
             "metadata": metadata,
-            "rrf_score": rrf_scores[doc_id]
+            "rrf_score": rrf_scores[doc_id],
+            "bm25_score": bm25_score_lookup.get(doc_id, 0.0),
+            "vector_distance": vector_distance_lookup.get(doc_id)
         })
 
     return final_results
