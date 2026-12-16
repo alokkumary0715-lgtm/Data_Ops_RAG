@@ -1,30 +1,23 @@
-from fastapi import APIRouter, HTTPException
 
-from app.api.schemas.chat import ChatRequest, ChatResponse
-from app.generation.rag import run_rag
-
-router = APIRouter()
+from pydantic import BaseModel, Field
 
 
-@router.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest):
+class ChatRequest(BaseModel):
+    query: str = Field(
+        min_length=3,
+        max_length=1000
+    )
 
-    try:
-        result = run_rag(
-            query=request.query,
-            top_k=request.top_k
-        )
+    top_k: int = Field(
+        default=3,
+        ge=1,
+        le=10
+    )
 
-        return ChatResponse(
-            answer=result["answer"],
-            citations=result["citations"],
-            abstained=result["abstained"],
-            model=result["model"],
-            metrics=result["metrics"]
-        )
 
-    except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=f"RAG processing failed: {str(e)}"
-        )
+class ChatResponse(BaseModel):
+    answer: str
+    citations: list[str]
+    abstained: bool
+    model: str | None
+    metrics: dict[str, float]

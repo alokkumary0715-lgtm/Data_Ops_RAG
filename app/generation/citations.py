@@ -4,15 +4,15 @@ def validate_citations(
     retrieved: list[dict]
 ) -> list[str]:
 
-    answer_lower = answer.lower()
+    if not answer.strip():
+        return []
 
     citations = []
 
     for item in retrieved:
-        source = item["metadata"]["source"]
+        source = item.get("metadata", {}).get("source")
 
-        # Check whether the answer explicitly mentions this filename
-        if source.lower() in answer_lower:
+        if source and source not in citations:
             citations.append(source)
 
-    return list(dict.fromkeys(citations))
+    return citations
