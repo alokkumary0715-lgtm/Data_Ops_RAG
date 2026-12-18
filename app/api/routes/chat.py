@@ -1,7 +1,13 @@
+import logging
+import time
+import requests
+
 from fastapi import APIRouter, HTTPException
 
 from app.api.schemas.chat import ChatRequest, ChatResponse
-from app.generation.rag import run_rag
+from app.services.chat_service import process_chat
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -9,22 +15,64 @@ router = APIRouter()
 @router.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
 
+    start_time = time.perf_counter()
+
+    logger.info(
+        "Chat request received | top_k=%s",
+        request.top_k
+    )
+
     try:
-        result = run_rag(
+
+        result = process_chat(
             query=request.query,
             top_k=request.top_k
         )
 
-        return ChatResponse(
-            answer=result["answer"],
-            citations=result["citations"],
-            abstained=result["abstained"],
-            model=result["model"],
-            metrics=result["metrics"]
+        response = ChatResponse(**result)
+
+        elapsed = time.perf_counter() - start_time
+
+        logger.info(
+            "Chat completed | abstained=%s | latency=%.2fs",
+            response.abstained,
+            elapsed
         )
 
-    except Exception as e:
+        return response
+
+    except ValueError:
+
+        logger.warning("Invalid chat input")
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid query"
+        )
+
+    except requests.exceptions.Timeout:
+
+        logger.exception("Upstream request timed out")
+
+        raise HTTPException(
+            status_code=504,
+            detail="AI service timed out"
+        )
+
+    except requests.exceptions.ConnectionError:
+
+        logger.exception("Upstream service unavailable")
+
+        raise HTTPException(
+            status_code=503,
+            detail="AI service unavailable"
+        )
+
+    except Exception:
+
+        logger.exception("RAG pipeline failed")
+
         raise HTTPException(
             status_code=500,
-            detail=f"RAG processing failed: {str(e)}"
+            detail="RAG processing failed"
         )
