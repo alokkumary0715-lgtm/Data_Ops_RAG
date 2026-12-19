@@ -1,0 +1,165 @@
+[
+  {
+    "id": "Q001",
+    "category": "airflow",
+    "user_input": "Why does an Airflow DAG fail due to PostgreSQL connection timeout?",
+    "reference": "The Airflow task cannot establish a PostgreSQL connection within the configured timeout. Possible causes include server unavailability, incorrect hostname or port, firewall restrictions, connection pool exhaustion and database overload.",
+    "expected_sources": ["airflow_troubleshooting.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q002",
+    "category": "airflow",
+    "user_input": "My Airflow tasks remain queued and scheduler heartbeat is missing. How should I troubleshoot?",
+    "reference": "Check the scheduler process status and logs, verify metadata database connectivity, inspect DAG parsing errors, check executor worker capacity and review scheduler heartbeat metrics.",
+    "expected_sources": ["airflow_scheduler_failure.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q003",
+    "category": "airflow",
+    "user_input": "Which metrics should I monitor to identify Airflow scheduler problems?",
+    "reference": "Monitor scheduler heartbeat, queued task count, DAG parsing duration and task scheduling latency.",
+    "expected_sources": ["airflow_scheduler_failure.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q004",
+    "category": "airflow",
+    "user_input": "What should I check when an Airflow DAG fails because a connection ID is missing?",
+    "reference": "Verify the connection ID in Airflow Admin Connections and check the configured host, port and credentials.",
+    "expected_sources": ["upload_test.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q005",
+    "category": "pyspark",
+    "user_input": "What causes Spark executor out-of-memory errors?",
+    "reference": "Possible causes include large partitions, data skew, excessive caching, large shuffle operations and insufficient executor memory.",
+    "expected_sources": ["pyspark_troubleshooting.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q006",
+    "category": "pyspark",
+    "user_input": "Most Spark executors finish quickly but a few tasks take much longer. What could be the problem and how can I fix it?",
+    "reference": "Data skew may cause uneven partition sizes and slow tasks. Inspect task durations, shuffle read sizes, skewed join keys and partition distribution. Consider broadcast joins, key salting and Adaptive Query Execution where appropriate.",
+    "expected_sources": ["spark_data_skew.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q007",
+    "category": "pyspark",
+    "user_input": "How can I prevent executor memory failures and data skew in Spark jobs?",
+    "reference": "Use appropriate partitioning and join strategies, apply broadcast joins when suitable, avoid unnecessary caching and shuffles, enable Adaptive Query Execution where appropriate and monitor executor memory and partition distribution.",
+    "expected_sources": [
+      "pyspark_troubleshooting.md",
+      "spark_data_skew.md"
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q008",
+    "category": "postgresql",
+    "user_input": "Why is PostgreSQL rejecting new database connections?",
+    "reference": "PostgreSQL rejects new connections when its maximum connection limit is reached. Possible causes include application connection leaks, too many concurrent workers, missing connection pooling and long-running idle sessions.",
+    "expected_sources": ["postgresql_troubleshooting.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q009",
+    "category": "postgresql",
+    "user_input": "My PostgreSQL queries are slow and API response time has increased. How should I investigate?",
+    "reference": "Identify slow queries using pg_stat_statements, inspect execution plans using EXPLAIN ANALYZE, check index usage, review join conditions, inspect locks and blocking queries, analyze table statistics and optimize query structure.",
+    "expected_sources": ["postgresql_slow_query.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q010",
+    "category": "postgresql",
+    "user_input": "How can I prevent PostgreSQL connection exhaustion?",
+    "reference": "Use PgBouncer for connection pooling, close unused connections, configure sensible pool limits and monitor active connections.",
+    "expected_sources": ["postgresql_troubleshooting.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q011",
+    "category": "kafka",
+    "user_input": "Why does Kafka consumer lag continuously increase?",
+    "reference": "Possible causes include consumer processing being slower than producer throughput, insufficient consumer instances, uneven partition distribution, slow database writes, frequent consumer rebalancing and long-running processing operations.",
+    "expected_sources": ["kafka_consumer_lag.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q012",
+    "category": "kafka",
+    "user_input": "Kafka messages are accumulating and downstream pipelines receive delayed data. What should I investigate?",
+    "reference": "Check lag by topic and partition, compare producer and consumer throughput, inspect processing latency and partition distribution, review database write latency and rebalance frequency, and increase consumer parallelism when partition capacity allows.",
+    "expected_sources": ["kafka_consumer_lag.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q013",
+    "category": "kafka",
+    "user_input": "Which metrics should be monitored to detect Kafka consumer performance issues?",
+    "reference": "Monitor consumer lag, messages consumed per second, messages produced per second, processing latency, rebalance frequency and consumer group processing throughput.",
+    "expected_sources": ["kafka_consumer_lag.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q014",
+    "category": "data_quality",
+    "user_input": "A data pipeline produces duplicate records and null values in mandatory columns. How should I troubleshoot?",
+    "reference": "Check pipeline execution logs, identify the failed quality rule, compare source and target record counts, inspect null and duplicate records, validate schema and column types, and review recent transformation changes.",
+    "expected_sources": ["data_quality_failure.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q015",
+    "category": "data_quality",
+    "user_input": "How can I prevent data quality failures before loading data into downstream systems?",
+    "reference": "Implement data quality checks before loading, add schema validation, monitor null and duplicate percentages, configure alerts for failed checks and maintain data quality metrics over time.",
+    "expected_sources": ["data_quality_failure.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q016",
+    "category": "dbt",
+    "user_input": "A dbt model fails after an upstream column is renamed. How should I resolve the issue?",
+    "reference": "Compare the actual and expected source schemas, identify renamed or missing columns, confirm the upstream contract, update the staging model and source definitions, run dbt build --select stg_orders+ in development and validate downstream models before deployment.",
+    "expected_sources": ["dbt_schema_drift_runbook.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q017",
+    "category": "dbt",
+    "user_input": "How can schema drift failures be prevented in dbt pipelines?",
+    "reference": "Use explicit column selection, source schema checks, model contracts where supported and CI tests before production deployment.",
+    "expected_sources": ["dbt_schema_drift_runbook.md"],
+    "expected_abstention": false
+  },
+  {
+    "id": "Q018",
+    "category": "out_of_scope",
+    "user_input": "How do I configure Kubernetes horizontal pod autoscaling?",
+    "reference": "Insufficient information in the knowledge base to answer this question reliably.",
+    "expected_sources": [],
+    "expected_abstention": true
+  },
+  {
+    "id": "Q019",
+    "category": "out_of_scope",
+    "user_input": "How do I configure an incremental watermark pipeline in Azure Data Factory?",
+    "reference": "Insufficient information in the knowledge base to answer this question reliably.",
+    "expected_sources": [],
+    "expected_abstention": true
+  },
+  {
+    "id": "Q020",
+    "category": "out_of_scope",
+    "user_input": "What is the exact max_connections value configured on our production PostgreSQL server?",
+    "reference": "Insufficient information in the knowledge base to answer this question reliably.",
+    "expected_sources": [],
+    "expected_abstention": true
+  }
+]

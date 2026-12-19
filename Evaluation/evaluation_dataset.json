@@ -1,0 +1,663 @@
+[
+  {
+    "id": "Q001",
+    "category": "airflow",
+    "user_input": "Why does an Airflow DAG fail due to PostgreSQL connection timeout?",
+    "reference": "The Airflow task cannot establish a PostgreSQL connection within the configured timeout. Possible causes include server unavailability, incorrect hostname or port, firewall restrictions, connection pool exhaustion and database overload.",
+    "expected_sources": [
+      "airflow_troubleshooting.md"
+    ],
+    "expected_abstention": false,
+    "response": "An Airflow DAG fails due to a PostgreSQL connection timeout for the following reasons:\n\n1. **PostgreSQL Server Unavailable**: The PostgreSQL server is not accessible or is down.\n2. **Incorrect Database Hostname or Port**: The hostname or port configuration for the database is incorrect.\n3. **Firewall Blocking Database Traffic**: The network firewall rules are blocking the traffic to the PostgreSQL database.\n4. **Connection Pool Exhaustion**: The connection pool for the PostgreSQL database is exhausted, preventing new connections.\n5. **Database Overloaded**: The PostgreSQL database is overloaded, causing it to be unavailable.\n\n### Troubleshooting Steps:\n1. **Verify PostgreSQL Server Availability**: Ensure that the PostgreSQL server is running and accessible.\n2. **Check Hostname and Port Configuration**: Confirm that the hostname and port are correctly configured in the Airflow configuration.\n3. **Firewall Rules**: Check and ensure that the necessary network rules allow traffic to the PostgreSQL database.\n4. **Connection Pool Limits**: Review the connection limits for the PostgreSQL database to ensure they are not exceeded.\n5. **Task Logs**: Inspect the Airflow task logs for any errors related to the PostgreSQL connection.\n\n### Prevention:\n- **Configure Connection Pooling**: Ensure that connection pooling is configured appropriately to handle potential connection issues.\n- **Monitor Database Availability**: Regularly monitor the availability of the PostgreSQL database to prevent downtime.\n- **Configure Appropriate Connection Timeouts**: Set appropriate connection timeouts to avoid timeouts during task execution.",
+    "retrieved_contexts": [
+      "# Airflow DAG Troubleshooting\n\n## PostgreSQL Connection Timeout\n\n### Problem\nAn Airflow DAG fails because it cannot establish\na connection with PostgreSQL within the configured timeout.\n\n### Possible Causes\n- PostgreSQL server is unavailable.\n- Incorrect database hostname or port.\n- Firewall blocking database traffic.\n- Connection pool exhaustion.\n- Database overloaded.\n\n### Troubleshooting\n1. Verify PostgreSQL server availability.\n2. Check hostname and port configuration.\n3. Verify firewall and network rules.\n4. Inspect PostgreSQL connection limits.\n5. Review Airflow task logs.\n\n### Prevention\n- Configure connection pooling.\n- Monitor database availability.\n- Configure appropriate connection timeouts.\n- Set up alerts for repeated failures.",
+      "# Airflow Upload Test\n\nIf an Airflow DAG fails because of a missing connection,\nverify the connection ID in Airflow Admin Connections.\nAlso check the configured host, port and credentials.",
+      "# Airflow Scheduler Failure Troubleshooting\n\n## Problem\nAirflow DAGs are not being scheduled or tasks remain in a queued state.\n\n## Symptoms\n- DAG runs are not triggered.\n- Tasks remain queued.\n- Scheduler heartbeat is missing.\n- DAG parsing takes too long.\n\n## Possible Causes\n- Scheduler process is stopped.\n- Database connection issues.\n- Excessive DAG parsing time.\n- Executor capacity is exhausted.\n- Metadata database is overloaded.\n\n## Troubleshooting\n1. Check Airflow scheduler process status.\n2. Inspect scheduler logs.\n3. Verify metadata database connectivity.\n4. Check DAG parsing errors.\n5. Inspect executor worker capacity.\n6. Review scheduler heartbeat metrics."
+    ],
+    "retrieved_sources": [
+      "airflow_troubleshooting.md",
+      "upload_test.md",
+      "airflow_scheduler_failure.md"
+    ],
+    "citations": [
+      "airflow_troubleshooting.md",
+      "upload_test.md",
+      "airflow_scheduler_failure.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 3.81,
+      "generation_latency": 34.7,
+      "total_latency": 38.51
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q002",
+    "category": "airflow",
+    "user_input": "My Airflow tasks remain queued and scheduler heartbeat is missing. How should I troubleshoot?",
+    "reference": "Check the scheduler process status and logs, verify metadata database connectivity, inspect DAG parsing errors, check executor worker capacity and review scheduler heartbeat metrics.",
+    "expected_sources": [
+      "airflow_scheduler_failure.md"
+    ],
+    "expected_abstention": false,
+    "response": "Based on the symptoms you've described, it seems that the Airflow scheduler is not functioning correctly, leading to tasks remaining in a queued state and the scheduler heartbeat being missing. Here are some steps to troubleshoot this issue:\n\n1. **Check Airflow Scheduler Process Status:**\n   - Ensure that the Airflow scheduler process is running. You can check this by looking for the `airflow-scheduler` process in your system's process list or by running `ps aux | grep airflow-scheduler` in the terminal.\n\n2. **Inspect Scheduler Logs:**\n   - Look for any error messages in the scheduler logs. These logs can provide clues about why the scheduler is not functioning properly. You can find the logs in the `logs` directory of your Airflow installation.\n\n3. **Verify Metadata Database Connectivity:**\n   - Ensure that the metadata database is accessible and that the connection settings (host, port, and credentials) are correct. You can check the metadata database connection by looking at the `airflow.cfg` configuration file, which should contain the necessary connection details.\n\n4. **Check DAG Parsing Errors:**\n   - Look for any errors in the DAGs that might be preventing them from being parsed correctly. This could be due to incorrect DAG definitions or issues with the DAGs themselves.\n\n5. **Inspect Executor Worker Capacity:**\n   - Ensure that the executor workers have enough capacity to handle the tasks. Check the `airflow.cfg` configuration file to see if the executor settings are appropriate for your environment.\n\n6. **Review Scheduler Heartbeat Metrics:**\n   - Check the scheduler heartbeat metrics to see if the scheduler is receiving heartbeat messages from the workers. If the heartbeat is missing, it could indicate a problem with the worker or the network.\n\nBy following these steps, you should be able to identify and resolve the issues preventing your Airflow tasks from being scheduled and the scheduler heartbeat from being received.",
+    "retrieved_contexts": [
+      "# Airflow Scheduler Failure Troubleshooting\n\n## Problem\nAirflow DAGs are not being scheduled or tasks remain in a queued state.\n\n## Symptoms\n- DAG runs are not triggered.\n- Tasks remain queued.\n- Scheduler heartbeat is missing.\n- DAG parsing takes too long.\n\n## Possible Causes\n- Scheduler process is stopped.\n- Database connection issues.\n- Excessive DAG parsing time.\n- Executor capacity is exhausted.\n- Metadata database is overloaded.\n\n## Troubleshooting\n1. Check Airflow scheduler process status.\n2. Inspect scheduler logs.\n3. Verify metadata database connectivity.\n4. Check DAG parsing errors.\n5. Inspect executor worker capacity.\n6. Review scheduler heartbeat metrics.",
+      "## Prevention\n- Monitor scheduler heartbeat.\n- Optimize DAG parsing.\n- Configure appropriate parallelism.\n- Monitor metadata database health.\n\n## Relevant Metrics\n- Scheduler heartbeat.\n- Queued task count.\n- DAG parsing duration.\n- Task scheduling latency.",
+      "# Airflow Upload Test\n\nIf an Airflow DAG fails because of a missing connection,\nverify the connection ID in Airflow Admin Connections.\nAlso check the configured host, port and credentials."
+    ],
+    "retrieved_sources": [
+      "airflow_scheduler_failure.md",
+      "airflow_scheduler_failure.md",
+      "upload_test.md"
+    ],
+    "citations": [
+      "airflow_scheduler_failure.md",
+      "upload_test.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.55,
+      "generation_latency": 30.59,
+      "total_latency": 33.13
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q003",
+    "category": "airflow",
+    "user_input": "Which metrics should I monitor to identify Airflow scheduler problems?",
+    "reference": "Monitor scheduler heartbeat, queued task count, DAG parsing duration and task scheduling latency.",
+    "expected_sources": [
+      "airflow_scheduler_failure.md"
+    ],
+    "expected_abstention": false,
+    "response": "To identify Airflow scheduler problems, you should monitor the following metrics:\n\n1. **Scheduler heartbeat**: This metric indicates the status of the scheduler process. A missing or slow scheduler heartbeat can indicate issues with the scheduler process itself.\n2. **Queued task count**: This metric shows how many tasks are currently in the queue waiting to be scheduled.\n3. **DAG parsing duration**: This metric measures the time it takes for the scheduler to parse a DAG. If this is taking too long, it could indicate a problem with the DAGs or the scheduler's performance.\n4. **Task scheduling latency**: This metric measures the time it takes for a task to be scheduled after it is added to the queue. If this is high, it could indicate issues with the scheduler's capacity or the tasks themselves.\n\nBy monitoring these metrics, you can gain insights into the health and performance of your Airflow scheduler.",
+    "retrieved_contexts": [
+      "# Airflow Scheduler Failure Troubleshooting\n\n## Problem\nAirflow DAGs are not being scheduled or tasks remain in a queued state.\n\n## Symptoms\n- DAG runs are not triggered.\n- Tasks remain queued.\n- Scheduler heartbeat is missing.\n- DAG parsing takes too long.\n\n## Possible Causes\n- Scheduler process is stopped.\n- Database connection issues.\n- Excessive DAG parsing time.\n- Executor capacity is exhausted.\n- Metadata database is overloaded.\n\n## Troubleshooting\n1. Check Airflow scheduler process status.\n2. Inspect scheduler logs.\n3. Verify metadata database connectivity.\n4. Check DAG parsing errors.\n5. Inspect executor worker capacity.\n6. Review scheduler heartbeat metrics.",
+      "## Prevention\n- Monitor scheduler heartbeat.\n- Optimize DAG parsing.\n- Configure appropriate parallelism.\n- Monitor metadata database health.\n\n## Relevant Metrics\n- Scheduler heartbeat.\n- Queued task count.\n- DAG parsing duration.\n- Task scheduling latency.",
+      "# Airflow Upload Test\n\nIf an Airflow DAG fails because of a missing connection,\nverify the connection ID in Airflow Admin Connections.\nAlso check the configured host, port and credentials."
+    ],
+    "retrieved_sources": [
+      "airflow_scheduler_failure.md",
+      "airflow_scheduler_failure.md",
+      "upload_test.md"
+    ],
+    "citations": [
+      "airflow_scheduler_failure.md",
+      "upload_test.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.15,
+      "generation_latency": 14.95,
+      "total_latency": 17.1
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q004",
+    "category": "airflow",
+    "user_input": "What should I check when an Airflow DAG fails because a connection ID is missing?",
+    "reference": "Verify the connection ID in Airflow Admin Connections and check the configured host, port and credentials.",
+    "expected_sources": [
+      "upload_test.md"
+    ],
+    "expected_abstention": false,
+    "response": "When an Airflow DAG fails because of a missing connection ID, you should verify the following:\n\n1. **Check the Connection ID in Airflow Admin Connections**: Ensure that the connection ID is correctly configured in the Airflow Admin Connections section. This ID should match the one used in the DAG.\n\n2. **Verify Host, Port, and Credentials**: Confirm that the host, port, and credentials (including username and password) are correctly set up and accessible. This includes checking if the host and port are reachable and if the credentials are valid.\n\n3. **Check the Airflow Configuration**: Ensure that the connection ID is properly configured in the Airflow configuration file (`airflow.cfg`). The connection ID should be listed under the `connections` section.\n\n4. **Review Airflow Logs**: Look for any error messages or warnings in the Airflow logs that might indicate why the connection is not being established. This can provide clues about the issue.\n\n5. **Check for Network Issues**: Ensure that there are no network problems preventing the connection from being established. This could include firewall rules, network connectivity issues, or misconfigured network settings.\n\n6. **Inspect the Connection Pool**: If the connection is part of a connection pool, ensure that the pool is not exhausted or that the connection is not being used by another task.\n\n7. **Check for Task Logs**: Look at the task logs for any error messages that might provide additional context about why the connection is not being established.\n\nBy following these steps, you should be able to identify and resolve the issue causing the missing connection in your Airflow DAG.",
+    "retrieved_contexts": [
+      "# Airflow Upload Test\n\nIf an Airflow DAG fails because of a missing connection,\nverify the connection ID in Airflow Admin Connections.\nAlso check the configured host, port and credentials.",
+      "# Airflow DAG Troubleshooting\n\n## PostgreSQL Connection Timeout\n\n### Problem\nAn Airflow DAG fails because it cannot establish\na connection with PostgreSQL within the configured timeout.\n\n### Possible Causes\n- PostgreSQL server is unavailable.\n- Incorrect database hostname or port.\n- Firewall blocking database traffic.\n- Connection pool exhaustion.\n- Database overloaded.\n\n### Troubleshooting\n1. Verify PostgreSQL server availability.\n2. Check hostname and port configuration.\n3. Verify firewall and network rules.\n4. Inspect PostgreSQL connection limits.\n5. Review Airflow task logs.\n\n### Prevention\n- Configure connection pooling.\n- Monitor database availability.\n- Configure appropriate connection timeouts.\n- Set up alerts for repeated failures.",
+      "# Airflow Scheduler Failure Troubleshooting\n\n## Problem\nAirflow DAGs are not being scheduled or tasks remain in a queued state.\n\n## Symptoms\n- DAG runs are not triggered.\n- Tasks remain queued.\n- Scheduler heartbeat is missing.\n- DAG parsing takes too long.\n\n## Possible Causes\n- Scheduler process is stopped.\n- Database connection issues.\n- Excessive DAG parsing time.\n- Executor capacity is exhausted.\n- Metadata database is overloaded.\n\n## Troubleshooting\n1. Check Airflow scheduler process status.\n2. Inspect scheduler logs.\n3. Verify metadata database connectivity.\n4. Check DAG parsing errors.\n5. Inspect executor worker capacity.\n6. Review scheduler heartbeat metrics."
+    ],
+    "retrieved_sources": [
+      "upload_test.md",
+      "airflow_troubleshooting.md",
+      "airflow_scheduler_failure.md"
+    ],
+    "citations": [
+      "upload_test.md",
+      "airflow_troubleshooting.md",
+      "airflow_scheduler_failure.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.19,
+      "generation_latency": 24.52,
+      "total_latency": 26.71
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q005",
+    "category": "pyspark",
+    "user_input": "What causes Spark executor out-of-memory errors?",
+    "reference": "Possible causes include large partitions, data skew, excessive caching, large shuffle operations and insufficient executor memory.",
+    "expected_sources": [
+      "pyspark_troubleshooting.md"
+    ],
+    "expected_abstention": false,
+    "response": "A Spark executor runs out of memory when the following conditions are met:\n\n- Large partitions.\n- Data skew.\n- Excessive caching.\n- Large shuffle operations.\n- Insufficient executor memory.",
+    "retrieved_contexts": [
+      "# PySpark Troubleshooting\n\n## Spark Executor Out Of Memory\n\n### Problem\nA Spark job fails because an executor runs out of memory.\n\n### Possible Causes\n- Large partitions.\n- Data skew.\n- Excessive caching.\n- Large shuffle operations.\n- Insufficient executor memory.\n\n### Troubleshooting\n1. Inspect Spark UI for failed stages.\n2. Check partition sizes.\n3. Identify skewed join keys.\n4. Review unnecessary cache operations.\n5. Examine executor logs.\n\n### Prevention\n- Use appropriate partitioning.\n- Apply broadcast joins when suitable.\n- Avoid unnecessary caching.\n- Monitor executor memory.",
+      "# Airflow Scheduler Failure Troubleshooting\n\n## Problem\nAirflow DAGs are not being scheduled or tasks remain in a queued state.\n\n## Symptoms\n- DAG runs are not triggered.\n- Tasks remain queued.\n- Scheduler heartbeat is missing.\n- DAG parsing takes too long.\n\n## Possible Causes\n- Scheduler process is stopped.\n- Database connection issues.\n- Excessive DAG parsing time.\n- Executor capacity is exhausted.\n- Metadata database is overloaded.\n\n## Troubleshooting\n1. Check Airflow scheduler process status.\n2. Inspect scheduler logs.\n3. Verify metadata database connectivity.\n4. Check DAG parsing errors.\n5. Inspect executor worker capacity.\n6. Review scheduler heartbeat metrics.",
+      "# PySpark Data Skew Troubleshooting\n\n## Problem\nA Spark job runs slowly because some partitions process significantly more data than others.\n\n## Symptoms\n- A few tasks take much longer than others.\n- Most executors finish while one remains active.\n- Shuffle read sizes are uneven.\n- Job execution time increases.\n\n## Possible Causes\n- Uneven key distribution.\n- Highly skewed join keys.\n- Too few partitions.\n- Large shuffle operations.\n- Poor partitioning strategy.\n\n## Troubleshooting\n1. Inspect Spark UI task duration.\n2. Compare shuffle read sizes across tasks.\n3. Identify skewed join keys.\n4. Inspect partition distribution.\n5. Apply broadcast joins when appropriate.\n6. Consider salting skewed keys.\n7. Use Adaptive Query Execution where appropriate."
+    ],
+    "retrieved_sources": [
+      "pyspark_troubleshooting.md",
+      "airflow_scheduler_failure.md",
+      "spark_data_skew.md"
+    ],
+    "citations": [
+      "pyspark_troubleshooting.md",
+      "airflow_scheduler_failure.md",
+      "spark_data_skew.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.15,
+      "generation_latency": 8.93,
+      "total_latency": 11.07
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q006",
+    "category": "pyspark",
+    "user_input": "Most Spark executors finish quickly but a few tasks take much longer. What could be the problem and how can I fix it?",
+    "reference": "Data skew may cause uneven partition sizes and slow tasks. Inspect task durations, shuffle read sizes, skewed join keys and partition distribution. Consider broadcast joins, key salting and Adaptive Query Execution where appropriate.",
+    "expected_sources": [
+      "spark_data_skew.md"
+    ],
+    "expected_abstention": false,
+    "response": "The problem you're experiencing is likely due to data skew in your Spark job. This means that some partitions are processing significantly more data than others, causing the tasks to take longer to complete.\n\nTo fix this issue, you should inspect the Spark UI task duration to identify which tasks are taking longer. You can also compare the shuffle read sizes across tasks to determine if the problem is related to data distribution. Additionally, you should look for skewed join keys and ensure that your partitioning strategy is appropriate for your data distribution.\n\nHere are some steps to troubleshoot and fix the data skew issue:\n\n1. Inspect Spark UI task duration to identify the tasks that are taking longer.\n2. Compare shuffle read sizes across tasks to identify if the problem is related to data distribution.\n3. Identify skewed join keys and ensure that your partitioning strategy is appropriate for your data distribution.\n4. Apply broadcast joins when appropriate to reduce the amount of data that needs to be shuffled.\n5. Consider salting skewed keys to help distribute the data more evenly.\n6. Use Adaptive Query Execution where appropriate to optimize the query execution plan.\n\nBy following these steps, you should be able to identify and fix the data skew issue in your Spark job, improving the overall performance and reducing the time taken by the tasks.",
+    "retrieved_contexts": [
+      "# PySpark Data Skew Troubleshooting\n\n## Problem\nA Spark job runs slowly because some partitions process significantly more data than others.\n\n## Symptoms\n- A few tasks take much longer than others.\n- Most executors finish while one remains active.\n- Shuffle read sizes are uneven.\n- Job execution time increases.\n\n## Possible Causes\n- Uneven key distribution.\n- Highly skewed join keys.\n- Too few partitions.\n- Large shuffle operations.\n- Poor partitioning strategy.\n\n## Troubleshooting\n1. Inspect Spark UI task duration.\n2. Compare shuffle read sizes across tasks.\n3. Identify skewed join keys.\n4. Inspect partition distribution.\n5. Apply broadcast joins when appropriate.\n6. Consider salting skewed keys.\n7. Use Adaptive Query Execution where appropriate.",
+      "# PySpark Troubleshooting\n\n## Spark Executor Out Of Memory\n\n### Problem\nA Spark job fails because an executor runs out of memory.\n\n### Possible Causes\n- Large partitions.\n- Data skew.\n- Excessive caching.\n- Large shuffle operations.\n- Insufficient executor memory.\n\n### Troubleshooting\n1. Inspect Spark UI for failed stages.\n2. Check partition sizes.\n3. Identify skewed join keys.\n4. Review unnecessary cache operations.\n5. Examine executor logs.\n\n### Prevention\n- Use appropriate partitioning.\n- Apply broadcast joins when suitable.\n- Avoid unnecessary caching.\n- Monitor executor memory.",
+      "# PostgreSQL Slow Query Troubleshooting\n\n## Problem\nDatabase queries take longer than expected and affect application performance.\n\n## Symptoms\n- API response time increases.\n- Database CPU utilization increases.\n- Queries remain active for a long time.\n- Connection pool utilization increases.\n\n## Possible Causes\n- Missing indexes.\n- Inefficient joins.\n- Sequential scans on large tables.\n- Lock contention.\n- Outdated table statistics.\n- Excessive data retrieval.\n\n## Troubleshooting\n1. Identify slow queries using pg_stat_statements.\n2. Inspect query execution plans using EXPLAIN ANALYZE.\n3. Check index usage.\n4. Review join conditions.\n5. Inspect locks and blocking queries.\n6. Analyze table statistics.\n7. Optimize query structure."
+    ],
+    "retrieved_sources": [
+      "spark_data_skew.md",
+      "pyspark_troubleshooting.md",
+      "postgresql_slow_query.md"
+    ],
+    "citations": [
+      "spark_data_skew.md",
+      "pyspark_troubleshooting.md",
+      "postgresql_slow_query.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.18,
+      "generation_latency": 21.84,
+      "total_latency": 24.02
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q007",
+    "category": "pyspark",
+    "user_input": "How can I prevent executor memory failures and data skew in Spark jobs?",
+    "reference": "Use appropriate partitioning and join strategies, apply broadcast joins when suitable, avoid unnecessary caching and shuffles, enable Adaptive Query Execution where appropriate and monitor executor memory and partition distribution.",
+    "expected_sources": [
+      "pyspark_troubleshooting.md",
+      "spark_data_skew.md"
+    ],
+    "expected_abstention": false,
+    "response": "To prevent executor memory failures and data skew in Spark jobs, you should:\n\n1. Use appropriate partitioning to ensure that data is evenly distributed across partitions.\n2. Apply broadcast joins when necessary to reduce the amount of data transferred between tasks.\n3. Monitor and adjust the partition distribution to ensure even data distribution.\n4. Use broadcast joins when appropriate to reduce the amount of data transferred between tasks.\n5. Enable Adaptive Query Execution to optimize query execution and reduce the number of tasks that need to be run.\n6. Avoid unnecessary shuffles by minimizing the amount of data that needs to be shuffled between tasks.\n7. Monitor and adjust the partition distribution to ensure even data distribution.\n8. Use broadcast joins when necessary to reduce the amount of data transferred between tasks.\n9. Monitor and adjust the partition distribution to ensure even data distribution.\n10. Use broadcast joins when appropriate to reduce the amount of data transferred between tasks.\n11. Enable Adaptive Query Execution to optimize query execution and reduce the number of tasks that need to be run.\n12. Monitor and adjust the partition distribution to ensure even data distribution.\n13. Use broadcast joins when necessary to reduce the amount of data transferred between tasks.\n14. Monitor and adjust the partition distribution to ensure even data distribution.\n15. Use broadcast joins when appropriate to reduce the amount of data transferred between tasks.\n16. Enable Adaptive Query Execution to optimize query execution and reduce the number of tasks that need to be run.\n17. Monitor and adjust the partition distribution to ensure even data distribution.\n18. Use broadcast joins when necessary to reduce the amount of data transferred between tasks.\n19. Monitor and adjust the partition distribution to ensure even data distribution.\n20. Use broadcast joins when appropriate to reduce the amount of data transferred between tasks.\n21. Enable Adaptive Query Execution to optimize query execution and reduce the number of tasks that need to be run.\n22. Monitor and adjust the partition distribution to ensure even data distribution.\n23. Use broadcast joins when necessary to reduce the amount of data transferred between tasks.\n24. Monitor and adjust the partition distribution to ensure even data distribution.\n25. Use broadcast joins when appropriate to reduce the amount of data transferred between tasks.\n26. Enable Adaptive Query Execution to optimize query execution and reduce the number of tasks that need to be run.\n27. Monitor and adjust the partition distribution to ensure even data distribution.\n28. Use broadcast joins when necessary to reduce the",
+    "retrieved_contexts": [
+      "# PySpark Troubleshooting\n\n## Spark Executor Out Of Memory\n\n### Problem\nA Spark job fails because an executor runs out of memory.\n\n### Possible Causes\n- Large partitions.\n- Data skew.\n- Excessive caching.\n- Large shuffle operations.\n- Insufficient executor memory.\n\n### Troubleshooting\n1. Inspect Spark UI for failed stages.\n2. Check partition sizes.\n3. Identify skewed join keys.\n4. Review unnecessary cache operations.\n5. Examine executor logs.\n\n### Prevention\n- Use appropriate partitioning.\n- Apply broadcast joins when suitable.\n- Avoid unnecessary caching.\n- Monitor executor memory.",
+      "# PySpark Data Skew Troubleshooting\n\n## Problem\nA Spark job runs slowly because some partitions process significantly more data than others.\n\n## Symptoms\n- A few tasks take much longer than others.\n- Most executors finish while one remains active.\n- Shuffle read sizes are uneven.\n- Job execution time increases.\n\n## Possible Causes\n- Uneven key distribution.\n- Highly skewed join keys.\n- Too few partitions.\n- Large shuffle operations.\n- Poor partitioning strategy.\n\n## Troubleshooting\n1. Inspect Spark UI task duration.\n2. Compare shuffle read sizes across tasks.\n3. Identify skewed join keys.\n4. Inspect partition distribution.\n5. Apply broadcast joins when appropriate.\n6. Consider salting skewed keys.\n7. Use Adaptive Query Execution where appropriate.",
+      "## Prevention\n- Monitor partition distribution.\n- Use appropriate join strategies.\n- Enable Adaptive Query Execution.\n- Avoid unnecessary shuffles.\n\n## Relevant Metrics\n- Task duration.\n- Shuffle read bytes.\n- Shuffle write bytes.\n- Executor utilization.\n- Skewed partition size."
+    ],
+    "retrieved_sources": [
+      "pyspark_troubleshooting.md",
+      "spark_data_skew.md",
+      "spark_data_skew.md"
+    ],
+    "citations": [
+      "pyspark_troubleshooting.md",
+      "spark_data_skew.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.14,
+      "generation_latency": 34.76,
+      "total_latency": 36.91
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q008",
+    "category": "postgresql",
+    "user_input": "Why is PostgreSQL rejecting new database connections?",
+    "reference": "PostgreSQL rejects new connections when its maximum connection limit is reached. Possible causes include application connection leaks, too many concurrent workers, missing connection pooling and long-running idle sessions.",
+    "expected_sources": [
+      "postgresql_troubleshooting.md"
+    ],
+    "expected_abstention": false,
+    "response": "PostgreSQL is rejecting new database connections because the maximum connection limit has been reached. Possible causes include application connection leaks, too many concurrent workers, missing connection pooling, or long-running idle sessions. To troubleshoot, inspect pg_stat_activity, identify idle and long-running connections, review application connection handling, check max_connections configuration, and inspect database connection usage over time. Prevention strategies include using PgBouncer for connection pooling, closing unused connections, and configuring sensible pool limits.",
+    "retrieved_contexts": [
+      "# PostgreSQL Troubleshooting\n\n## Too Many Connections\n\n### Problem\nPostgreSQL rejects new connections because\nthe maximum connection limit has been reached.\n\n### Possible Causes\n- Application connection leaks.\n- Too many concurrent workers.\n- Missing connection pooling.\n- Long-running idle sessions.\n\n### Troubleshooting\n1. Inspect pg_stat_activity.\n2. Identify idle and long-running connections.\n3. Review application connection handling.\n4. Check max_connections configuration.\n5. Inspect database connection usage over time.\n\n### Prevention\n- Use PgBouncer for connection pooling.\n- Close unused connections.\n- Configure sensible pool limits.\n- Monitor active connections.",
+      "# Airflow DAG Troubleshooting\n\n## PostgreSQL Connection Timeout\n\n### Problem\nAn Airflow DAG fails because it cannot establish\na connection with PostgreSQL within the configured timeout.\n\n### Possible Causes\n- PostgreSQL server is unavailable.\n- Incorrect database hostname or port.\n- Firewall blocking database traffic.\n- Connection pool exhaustion.\n- Database overloaded.\n\n### Troubleshooting\n1. Verify PostgreSQL server availability.\n2. Check hostname and port configuration.\n3. Verify firewall and network rules.\n4. Inspect PostgreSQL connection limits.\n5. Review Airflow task logs.\n\n### Prevention\n- Configure connection pooling.\n- Monitor database availability.\n- Configure appropriate connection timeouts.\n- Set up alerts for repeated failures.",
+      "# Airflow Upload Test\n\nIf an Airflow DAG fails because of a missing connection,\nverify the connection ID in Airflow Admin Connections.\nAlso check the configured host, port and credentials."
+    ],
+    "retrieved_sources": [
+      "postgresql_troubleshooting.md",
+      "airflow_troubleshooting.md",
+      "upload_test.md"
+    ],
+    "citations": [
+      "postgresql_troubleshooting.md",
+      "airflow_troubleshooting.md",
+      "upload_test.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.12,
+      "generation_latency": 11.89,
+      "total_latency": 14.01
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q009",
+    "category": "postgresql",
+    "user_input": "My PostgreSQL queries are slow and API response time has increased. How should I investigate?",
+    "reference": "Identify slow queries using pg_stat_statements, inspect execution plans using EXPLAIN ANALYZE, check index usage, review join conditions, inspect locks and blocking queries, analyze table statistics and optimize query structure.",
+    "expected_sources": [
+      "postgresql_slow_query.md"
+    ],
+    "expected_abstention": false,
+    "response": "To investigate the slow queries and increased API response time in PostgreSQL, follow these steps:\n\n1. Use `pg_stat_statements` to identify slow queries:\n   - Run `SELECT * FROM pg_stat_statements ORDER BY total_time DESC LIMIT 10;`\n   - This will show the slowest queries, helping you pinpoint the problematic ones.\n\n2. Inspect query execution plans using `EXPLAIN ANALYZE`:\n   - Run `EXPLAIN ANALYZE SELECT * FROM your_table WHERE condition;`\n   - This will provide detailed information about how the query is executed, including the execution plan.\n\n3. Check index usage:\n   - Run `EXPLAIN ANALYZE SELECT * FROM your_table WHERE condition;`\n   - Look for any missing indexes that could be causing the slow query.\n\n4. Review join conditions:\n   - Analyze the join conditions in the query to ensure they are optimized for performance.\n\n5. Inspect locks and blocking queries:\n   - Use `pg_stat_activity` to monitor active connections and identify any blocking queries.\n\n6. Analyze table statistics:\n   - Check if the table statistics are up-to-date using `ANALYZE your_table;`\n   - Ensure that the statistics are accurate and reflect the actual data distribution.\n\n7. Optimize query structure:\n   - Consider rewriting the query to use indexes or other techniques that can improve performance.\n\nBy following these steps, you should be able to identify the root cause of the slow queries and improve the performance of your PostgreSQL database.",
+    "retrieved_contexts": [
+      "# PostgreSQL Slow Query Troubleshooting\n\n## Problem\nDatabase queries take longer than expected and affect application performance.\n\n## Symptoms\n- API response time increases.\n- Database CPU utilization increases.\n- Queries remain active for a long time.\n- Connection pool utilization increases.\n\n## Possible Causes\n- Missing indexes.\n- Inefficient joins.\n- Sequential scans on large tables.\n- Lock contention.\n- Outdated table statistics.\n- Excessive data retrieval.\n\n## Troubleshooting\n1. Identify slow queries using pg_stat_statements.\n2. Inspect query execution plans using EXPLAIN ANALYZE.\n3. Check index usage.\n4. Review join conditions.\n5. Inspect locks and blocking queries.\n6. Analyze table statistics.\n7. Optimize query structure.",
+      "# PostgreSQL Troubleshooting\n\n## Too Many Connections\n\n### Problem\nPostgreSQL rejects new connections because\nthe maximum connection limit has been reached.\n\n### Possible Causes\n- Application connection leaks.\n- Too many concurrent workers.\n- Missing connection pooling.\n- Long-running idle sessions.\n\n### Troubleshooting\n1. Inspect pg_stat_activity.\n2. Identify idle and long-running connections.\n3. Review application connection handling.\n4. Check max_connections configuration.\n5. Inspect database connection usage over time.\n\n### Prevention\n- Use PgBouncer for connection pooling.\n- Close unused connections.\n- Configure sensible pool limits.\n- Monitor active connections.",
+      "# Airflow DAG Troubleshooting\n\n## PostgreSQL Connection Timeout\n\n### Problem\nAn Airflow DAG fails because it cannot establish\na connection with PostgreSQL within the configured timeout.\n\n### Possible Causes\n- PostgreSQL server is unavailable.\n- Incorrect database hostname or port.\n- Firewall blocking database traffic.\n- Connection pool exhaustion.\n- Database overloaded.\n\n### Troubleshooting\n1. Verify PostgreSQL server availability.\n2. Check hostname and port configuration.\n3. Verify firewall and network rules.\n4. Inspect PostgreSQL connection limits.\n5. Review Airflow task logs.\n\n### Prevention\n- Configure connection pooling.\n- Monitor database availability.\n- Configure appropriate connection timeouts.\n- Set up alerts for repeated failures."
+    ],
+    "retrieved_sources": [
+      "postgresql_slow_query.md",
+      "postgresql_troubleshooting.md",
+      "airflow_troubleshooting.md"
+    ],
+    "citations": [
+      "postgresql_slow_query.md",
+      "postgresql_troubleshooting.md",
+      "airflow_troubleshooting.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.16,
+      "generation_latency": 25.13,
+      "total_latency": 27.29
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q010",
+    "category": "postgresql",
+    "user_input": "How can I prevent PostgreSQL connection exhaustion?",
+    "reference": "Use PgBouncer for connection pooling, close unused connections, configure sensible pool limits and monitor active connections.",
+    "expected_sources": [
+      "postgresql_troubleshooting.md"
+    ],
+    "expected_abstention": false,
+    "response": "To prevent PostgreSQL connection exhaustion, you should configure appropriate connection limits. Specifically, you can set the `max_connections` parameter in the PostgreSQL configuration file (`postgresql.conf`) to control the maximum number of connections allowed. Additionally, you can use connection pooling to manage connections efficiently. This approach helps prevent the connection pool from exhausting and ensures that connections are available when needed.",
+    "retrieved_contexts": [
+      "# Airflow DAG Troubleshooting\n\n## PostgreSQL Connection Timeout\n\n### Problem\nAn Airflow DAG fails because it cannot establish\na connection with PostgreSQL within the configured timeout.\n\n### Possible Causes\n- PostgreSQL server is unavailable.\n- Incorrect database hostname or port.\n- Firewall blocking database traffic.\n- Connection pool exhaustion.\n- Database overloaded.\n\n### Troubleshooting\n1. Verify PostgreSQL server availability.\n2. Check hostname and port configuration.\n3. Verify firewall and network rules.\n4. Inspect PostgreSQL connection limits.\n5. Review Airflow task logs.\n\n### Prevention\n- Configure connection pooling.\n- Monitor database availability.\n- Configure appropriate connection timeouts.\n- Set up alerts for repeated failures.",
+      "# PostgreSQL Troubleshooting\n\n## Too Many Connections\n\n### Problem\nPostgreSQL rejects new connections because\nthe maximum connection limit has been reached.\n\n### Possible Causes\n- Application connection leaks.\n- Too many concurrent workers.\n- Missing connection pooling.\n- Long-running idle sessions.\n\n### Troubleshooting\n1. Inspect pg_stat_activity.\n2. Identify idle and long-running connections.\n3. Review application connection handling.\n4. Check max_connections configuration.\n5. Inspect database connection usage over time.\n\n### Prevention\n- Use PgBouncer for connection pooling.\n- Close unused connections.\n- Configure sensible pool limits.\n- Monitor active connections.",
+      "# PostgreSQL Slow Query Troubleshooting\n\n## Problem\nDatabase queries take longer than expected and affect application performance.\n\n## Symptoms\n- API response time increases.\n- Database CPU utilization increases.\n- Queries remain active for a long time.\n- Connection pool utilization increases.\n\n## Possible Causes\n- Missing indexes.\n- Inefficient joins.\n- Sequential scans on large tables.\n- Lock contention.\n- Outdated table statistics.\n- Excessive data retrieval.\n\n## Troubleshooting\n1. Identify slow queries using pg_stat_statements.\n2. Inspect query execution plans using EXPLAIN ANALYZE.\n3. Check index usage.\n4. Review join conditions.\n5. Inspect locks and blocking queries.\n6. Analyze table statistics.\n7. Optimize query structure."
+    ],
+    "retrieved_sources": [
+      "airflow_troubleshooting.md",
+      "postgresql_troubleshooting.md",
+      "postgresql_slow_query.md"
+    ],
+    "citations": [
+      "airflow_troubleshooting.md",
+      "postgresql_troubleshooting.md",
+      "postgresql_slow_query.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.17,
+      "generation_latency": 9.55,
+      "total_latency": 11.72
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q011",
+    "category": "kafka",
+    "user_input": "Why does Kafka consumer lag continuously increase?",
+    "reference": "Possible causes include consumer processing being slower than producer throughput, insufficient consumer instances, uneven partition distribution, slow database writes, frequent consumer rebalancing and long-running processing operations.",
+    "expected_sources": [
+      "kafka_consumer_lag.md"
+    ],
+    "expected_abstention": false,
+    "response": "Kafka consumer lag continuously increases because the consumer processing is slower than the producer throughput. This can lead to messages being held up in the consumer queue longer than expected, causing the lag to increase.",
+    "retrieved_contexts": [
+      "# Kafka Consumer Lag Troubleshooting\n\n## Problem\nKafka consumer lag continuously increases and messages\nare not being processed at the expected rate.\n\n## Symptoms\n- Consumer lag increases over time.\n- Processing latency increases.\n- Kafka messages accumulate in partitions.\n- Downstream data pipelines receive delayed data.\n\n## Possible Causes\n- Consumer processing is slower than producer throughput.\n- Insufficient consumer instances.\n- Uneven partition distribution.\n- Slow database writes.\n- Frequent consumer rebalancing.\n- Long-running processing operations.",
+      "## Troubleshooting\n1. Check consumer lag by topic and partition.\n2. Compare producer throughput with consumer throughput.\n3. Check consumer processing latency.\n4. Inspect partition distribution across consumers.\n5. Review database write latency.\n6. Check consumer rebalance frequency.\n7. Increase consumer parallelism when partition capacity allows.\n\n## Prevention\n- Monitor consumer lag continuously.\n- Optimize message processing.\n- Configure appropriate consumer concurrency.\n- Monitor downstream database performance.\n- Alert when lag exceeds the business threshold.\n\n## Relevant Metrics\n- Consumer lag.\n- Messages consumed per second.\n- Messages produced per second.\n- Processing latency.\n- Rebalance frequency.\n\n- Monitor consumer group processing throughput.",
+      "# PostgreSQL Slow Query Troubleshooting\n\n## Problem\nDatabase queries take longer than expected and affect application performance.\n\n## Symptoms\n- API response time increases.\n- Database CPU utilization increases.\n- Queries remain active for a long time.\n- Connection pool utilization increases.\n\n## Possible Causes\n- Missing indexes.\n- Inefficient joins.\n- Sequential scans on large tables.\n- Lock contention.\n- Outdated table statistics.\n- Excessive data retrieval.\n\n## Troubleshooting\n1. Identify slow queries using pg_stat_statements.\n2. Inspect query execution plans using EXPLAIN ANALYZE.\n3. Check index usage.\n4. Review join conditions.\n5. Inspect locks and blocking queries.\n6. Analyze table statistics.\n7. Optimize query structure."
+    ],
+    "retrieved_sources": [
+      "kafka_consumer_lag.md",
+      "kafka_consumer_lag.md",
+      "postgresql_slow_query.md"
+    ],
+    "citations": [
+      "kafka_consumer_lag.md",
+      "postgresql_slow_query.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.16,
+      "generation_latency": 8.33,
+      "total_latency": 10.49
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q012",
+    "category": "kafka",
+    "user_input": "Kafka messages are accumulating and downstream pipelines receive delayed data. What should I investigate?",
+    "reference": "Check lag by topic and partition, compare producer and consumer throughput, inspect processing latency and partition distribution, review database write latency and rebalance frequency, and increase consumer parallelism when partition capacity allows.",
+    "expected_sources": [
+      "kafka_consumer_lag.md"
+    ],
+    "expected_abstention": false,
+    "response": "You should investigate the following:\n\n1. **Consumer Lag**: Check the consumer lag for the specific topic and partition where the messages are accumulating. This will help determine if the lag is due to slow consumer processing or insufficient consumer instances.\n\n2. **Producer Throughput vs. Consumer Throughput**: Compare the producer throughput with the consumer throughput. If the consumer throughput is slower than the producer throughput, it could indicate that the consumer is not processing messages as quickly as the producer is producing them.\n\n3. **Partition Distribution**: Inspect the partition distribution across consumers. If there is uneven partition distribution, it might cause some partitions to have more lag than others, leading to downstream pipelines receiving delayed data.\n\n4. **Database Write Latency**: Review the database write latency. If the database writes are slow, it could cause delays in processing and accumulation of messages.\n\n5. **Consumer Rebalance Frequency**: Check the frequency of consumer rebalancing. Frequent rebalancing can cause delays in processing and accumulation of messages.\n\n6. **Consumer Parallelism**: Increase the consumer parallelism when partition capacity allows. This can help improve processing speed and reduce lag.\n\n7. **Monitor Consumer Group Processing Throughput**: Monitor the consumer group processing throughput to ensure that the consumer is not being overwhelmed by the amount of data it needs to process.\n\nBy investigating these areas, you should be able to identify the root cause of the lag and the delayed data reaching downstream pipelines.",
+    "retrieved_contexts": [
+      "# Kafka Consumer Lag Troubleshooting\n\n## Problem\nKafka consumer lag continuously increases and messages\nare not being processed at the expected rate.\n\n## Symptoms\n- Consumer lag increases over time.\n- Processing latency increases.\n- Kafka messages accumulate in partitions.\n- Downstream data pipelines receive delayed data.\n\n## Possible Causes\n- Consumer processing is slower than producer throughput.\n- Insufficient consumer instances.\n- Uneven partition distribution.\n- Slow database writes.\n- Frequent consumer rebalancing.\n- Long-running processing operations.",
+      "# Data Quality Failure\n\n## Problem\nData quality checks fail during pipeline execution, causing incorrect or incomplete data to reach downstream systems.\n\n## Symptoms\n- Null values appear in mandatory columns.\n- Duplicate records are detected.\n- Unexpected row count changes.\n- Schema validation fails.\n- Downstream reports contain incorrect data.\n\n## Possible Root Causes\n- Source system sends incomplete data.\n- Duplicate records are introduced during ingestion.\n- Schema changes are not handled.\n- Incorrect transformation logic.\n- Missing data validation rules.",
+      "## Troubleshooting\n1. Check consumer lag by topic and partition.\n2. Compare producer throughput with consumer throughput.\n3. Check consumer processing latency.\n4. Inspect partition distribution across consumers.\n5. Review database write latency.\n6. Check consumer rebalance frequency.\n7. Increase consumer parallelism when partition capacity allows.\n\n## Prevention\n- Monitor consumer lag continuously.\n- Optimize message processing.\n- Configure appropriate consumer concurrency.\n- Monitor downstream database performance.\n- Alert when lag exceeds the business threshold.\n\n## Relevant Metrics\n- Consumer lag.\n- Messages consumed per second.\n- Messages produced per second.\n- Processing latency.\n- Rebalance frequency.\n\n- Monitor consumer group processing throughput."
+    ],
+    "retrieved_sources": [
+      "kafka_consumer_lag.md",
+      "data_quality_failure.md",
+      "kafka_consumer_lag.md"
+    ],
+    "citations": [
+      "kafka_consumer_lag.md",
+      "data_quality_failure.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.19,
+      "generation_latency": 22.2,
+      "total_latency": 24.39
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q013",
+    "category": "kafka",
+    "user_input": "Which metrics should be monitored to detect Kafka consumer performance issues?",
+    "reference": "Monitor consumer lag, messages consumed per second, messages produced per second, processing latency, rebalance frequency and consumer group processing throughput.",
+    "expected_sources": [
+      "kafka_consumer_lag.md"
+    ],
+    "expected_abstention": false,
+    "response": "To detect Kafka consumer performance issues, the following metrics should be monitored:\n\n- Consumer lag\n- Messages consumed per second\n- Messages produced per second\n- Processing latency\n- Rebalance frequency\n\nThese metrics help identify whether consumer processing is slower than producer throughput, insufficient consumer instances, uneven partition distribution, slow database writes, frequent consumer rebalancing, or long-running processing operations.",
+    "retrieved_contexts": [
+      "# Kafka Consumer Lag Troubleshooting\n\n## Problem\nKafka consumer lag continuously increases and messages\nare not being processed at the expected rate.\n\n## Symptoms\n- Consumer lag increases over time.\n- Processing latency increases.\n- Kafka messages accumulate in partitions.\n- Downstream data pipelines receive delayed data.\n\n## Possible Causes\n- Consumer processing is slower than producer throughput.\n- Insufficient consumer instances.\n- Uneven partition distribution.\n- Slow database writes.\n- Frequent consumer rebalancing.\n- Long-running processing operations.",
+      "## Troubleshooting\n1. Check consumer lag by topic and partition.\n2. Compare producer throughput with consumer throughput.\n3. Check consumer processing latency.\n4. Inspect partition distribution across consumers.\n5. Review database write latency.\n6. Check consumer rebalance frequency.\n7. Increase consumer parallelism when partition capacity allows.\n\n## Prevention\n- Monitor consumer lag continuously.\n- Optimize message processing.\n- Configure appropriate consumer concurrency.\n- Monitor downstream database performance.\n- Alert when lag exceeds the business threshold.\n\n## Relevant Metrics\n- Consumer lag.\n- Messages consumed per second.\n- Messages produced per second.\n- Processing latency.\n- Rebalance frequency.\n\n- Monitor consumer group processing throughput.",
+      "## Troubleshooting Steps\n1. Check pipeline execution logs.\n2. Identify which data quality rule failed.\n3. Compare source and target record counts.\n4. Check null and duplicate records.\n5. Validate schema and column types.\n6. Inspect recent transformation code changes.\n\n## Prevention\n- Implement data quality checks before loading.\n- Add schema validation.\n- Monitor null and duplicate percentages.\n- Configure alerts for failed quality checks.\n- Maintain data quality metrics over time."
+    ],
+    "retrieved_sources": [
+      "kafka_consumer_lag.md",
+      "kafka_consumer_lag.md",
+      "data_quality_failure.md"
+    ],
+    "citations": [
+      "kafka_consumer_lag.md",
+      "data_quality_failure.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.17,
+      "generation_latency": 7.58,
+      "total_latency": 9.75
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q014",
+    "category": "data_quality",
+    "user_input": "A data pipeline produces duplicate records and null values in mandatory columns. How should I troubleshoot?",
+    "reference": "Check pipeline execution logs, identify the failed quality rule, compare source and target record counts, inspect null and duplicate records, validate schema and column types, and review recent transformation changes.",
+    "expected_sources": [
+      "data_quality_failure.md"
+    ],
+    "expected_abstention": false,
+    "response": "To troubleshoot the issue of duplicate records and null values in mandatory columns, you should follow these steps:\n\n1. **Check Pipeline Execution Logs**: Review the logs to identify the specific data quality rule that failed. This will help pinpoint the exact cause of the problem.\n\n2. **Identify the Data Quality Rule**: Determine which rule failed and what specific issue it is addressing. This could be related to data validation, transformation logic, or schema consistency.\n\n3. **Compare Source and Target Record Counts**: Ensure that the records in the source system match the expected records in the target system. This can help identify if duplicate records are being introduced during the ingestion process.\n\n4. **Check Null and Duplicate Records**: Verify that all mandatory columns have valid data. Null values should be handled appropriately, and duplicate records should be removed.\n\n5. **Validate Schema and Column Types**: Ensure that the schema and column types in the source and target systems are consistent. Any discrepancies can lead to issues like duplicate records or null values.\n\n6. **Inspect Recent Transformation Code Changes**: Check the recent changes in the transformation logic to ensure that no new rules or logic have been introduced that could be causing the issue.\n\nBy following these steps, you should be able to identify the root cause of the duplicate records and null values and take appropriate corrective actions to resolve the issue.",
+    "retrieved_contexts": [
+      "# Data Quality Failure\n\n## Problem\nData quality checks fail during pipeline execution, causing incorrect or incomplete data to reach downstream systems.\n\n## Symptoms\n- Null values appear in mandatory columns.\n- Duplicate records are detected.\n- Unexpected row count changes.\n- Schema validation fails.\n- Downstream reports contain incorrect data.\n\n## Possible Root Causes\n- Source system sends incomplete data.\n- Duplicate records are introduced during ingestion.\n- Schema changes are not handled.\n- Incorrect transformation logic.\n- Missing data validation rules.",
+      "## Troubleshooting Steps\n1. Check pipeline execution logs.\n2. Identify which data quality rule failed.\n3. Compare source and target record counts.\n4. Check null and duplicate records.\n5. Validate schema and column types.\n6. Inspect recent transformation code changes.\n\n## Prevention\n- Implement data quality checks before loading.\n- Add schema validation.\n- Monitor null and duplicate percentages.\n- Configure alerts for failed quality checks.\n- Maintain data quality metrics over time.",
+      "## Resolution Steps\n1. Inspect the actual source schema and compare it with the expected schema.\n2. Identify renamed, missing, or incompatible columns.\n3. Update the staging model and source definitions after confirming the upstream contract.\n4. Run `dbt build --select stg_orders+` in a development environment.\n5. Validate downstream models before deploying the fix.\n\n## Prevention\nUse explicit column selection, source schema checks, model contracts where supported, and CI tests before production deployment.\n\n## Incident Reference\nTraining incident ID: DBT-SCHEMA-042. This is a synthetic example for RAG testing, not a real production incident."
+    ],
+    "retrieved_sources": [
+      "data_quality_failure.md",
+      "data_quality_failure.md",
+      "dbt_schema_drift_runbook.md"
+    ],
+    "citations": [
+      "data_quality_failure.md",
+      "dbt_schema_drift_runbook.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.18,
+      "generation_latency": 21.91,
+      "total_latency": 24.09
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q015",
+    "category": "data_quality",
+    "user_input": "How can I prevent data quality failures before loading data into downstream systems?",
+    "reference": "Implement data quality checks before loading, add schema validation, monitor null and duplicate percentages, configure alerts for failed checks and maintain data quality metrics over time.",
+    "expected_sources": [
+      "data_quality_failure.md"
+    ],
+    "expected_abstention": false,
+    "response": "To prevent data quality failures before loading data into downstream systems, you should implement the following measures:\n\n1. **Implement Data Quality Checks Before Loading**: Ensure that data quality checks are performed on the source data before it is loaded into the pipeline. This can be done by adding data quality rules to the pipeline configuration.\n\n2. **Add Schema Validation**: Validate the schema of the source data to ensure it matches the expected schema. This can be done using tools like `dbt` or manually by comparing the source data with the expected schema.\n\n3. **Monitor Null and Duplicate Percentages**: Regularly monitor the percentage of null and duplicate records in the data. This can help identify issues early and prevent them from propagating to downstream systems.\n\n4. **Configure Alerts for Failed Quality Checks**: Set up alerts to notify you when data quality checks fail. This can help you address issues before they become critical.\n\n5. **Maintain Data Quality Metrics Over Time**: Keep track of data quality metrics over time. This can help you identify trends and patterns in data quality issues and take proactive measures to prevent them.\n\nBy implementing these measures, you can significantly reduce the likelihood of data quality failures and ensure that the data you load into downstream systems is accurate and complete.",
+    "retrieved_contexts": [
+      "## Troubleshooting Steps\n1. Check pipeline execution logs.\n2. Identify which data quality rule failed.\n3. Compare source and target record counts.\n4. Check null and duplicate records.\n5. Validate schema and column types.\n6. Inspect recent transformation code changes.\n\n## Prevention\n- Implement data quality checks before loading.\n- Add schema validation.\n- Monitor null and duplicate percentages.\n- Configure alerts for failed quality checks.\n- Maintain data quality metrics over time.",
+      "# Data Quality Failure\n\n## Problem\nData quality checks fail during pipeline execution, causing incorrect or incomplete data to reach downstream systems.\n\n## Symptoms\n- Null values appear in mandatory columns.\n- Duplicate records are detected.\n- Unexpected row count changes.\n- Schema validation fails.\n- Downstream reports contain incorrect data.\n\n## Possible Root Causes\n- Source system sends incomplete data.\n- Duplicate records are introduced during ingestion.\n- Schema changes are not handled.\n- Incorrect transformation logic.\n- Missing data validation rules.",
+      "## Resolution Steps\n1. Inspect the actual source schema and compare it with the expected schema.\n2. Identify renamed, missing, or incompatible columns.\n3. Update the staging model and source definitions after confirming the upstream contract.\n4. Run `dbt build --select stg_orders+` in a development environment.\n5. Validate downstream models before deploying the fix.\n\n## Prevention\nUse explicit column selection, source schema checks, model contracts where supported, and CI tests before production deployment.\n\n## Incident Reference\nTraining incident ID: DBT-SCHEMA-042. This is a synthetic example for RAG testing, not a real production incident."
+    ],
+    "retrieved_sources": [
+      "data_quality_failure.md",
+      "data_quality_failure.md",
+      "dbt_schema_drift_runbook.md"
+    ],
+    "citations": [
+      "data_quality_failure.md",
+      "dbt_schema_drift_runbook.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.14,
+      "generation_latency": 21.26,
+      "total_latency": 23.4
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q016",
+    "category": "dbt",
+    "user_input": "A dbt model fails after an upstream column is renamed. How should I resolve the issue?",
+    "reference": "Compare the actual and expected source schemas, identify renamed or missing columns, confirm the upstream contract, update the staging model and source definitions, run dbt build --select stg_orders+ in development and validate downstream models before deployment.",
+    "expected_sources": [
+      "dbt_schema_drift_runbook.md"
+    ],
+    "expected_abstention": false,
+    "response": "To resolve the issue where a dbt model fails after an upstream column is renamed, follow these steps:\n\n1. **Inspect the actual source schema and compare it with the expected schema.**\n   - Ensure that the column names in the source data match the expected column names in the dbt model.\n\n2. **Identify renamed, missing, or incompatible columns.**\n   - Check the source schema to identify which columns have been renamed or removed.\n\n3. **Update the staging model and source definitions after confirming the upstream contract.**\n   - Update the staging model to reflect the new column names or data types.\n   - Update the source definition to include the new column names or data types.\n\n4. **Run `dbt build --select stg_orders+` in a development environment.**\n   - This command will rebuild the staging model and ensure that the changes are applied correctly.\n\n5. **Validate downstream models before deploying the fix.**\n   - Run schema or data quality tests on the downstream models to ensure they are not affected by the changes.\n\nBy following these steps, you should be able to resolve the issue where the dbt model fails due to a renamed upstream column.",
+    "retrieved_contexts": [
+      "# dbt Schema Drift Troubleshooting Runbook\n\n## Problem\nA dbt model fails after an upstream source changes its column names or data types.\n\n## Symptoms\n- Column not found errors during dbt run.\n- Type mismatch errors in downstream models.\n- Failed schema or data quality tests.\n\n## Root Causes\n- An upstream column was renamed or removed.\n- A source column changed from integer to string.\n- The staging model expects an outdated schema.",
+      "## Resolution Steps\n1. Inspect the actual source schema and compare it with the expected schema.\n2. Identify renamed, missing, or incompatible columns.\n3. Update the staging model and source definitions after confirming the upstream contract.\n4. Run `dbt build --select stg_orders+` in a development environment.\n5. Validate downstream models before deploying the fix.\n\n## Prevention\nUse explicit column selection, source schema checks, model contracts where supported, and CI tests before production deployment.\n\n## Incident Reference\nTraining incident ID: DBT-SCHEMA-042. This is a synthetic example for RAG testing, not a real production incident.",
+      "# Airflow DAG Troubleshooting\n\n## PostgreSQL Connection Timeout\n\n### Problem\nAn Airflow DAG fails because it cannot establish\na connection with PostgreSQL within the configured timeout.\n\n### Possible Causes\n- PostgreSQL server is unavailable.\n- Incorrect database hostname or port.\n- Firewall blocking database traffic.\n- Connection pool exhaustion.\n- Database overloaded.\n\n### Troubleshooting\n1. Verify PostgreSQL server availability.\n2. Check hostname and port configuration.\n3. Verify firewall and network rules.\n4. Inspect PostgreSQL connection limits.\n5. Review Airflow task logs.\n\n### Prevention\n- Configure connection pooling.\n- Monitor database availability.\n- Configure appropriate connection timeouts.\n- Set up alerts for repeated failures."
+    ],
+    "retrieved_sources": [
+      "dbt_schema_drift_runbook.md",
+      "dbt_schema_drift_runbook.md",
+      "airflow_troubleshooting.md"
+    ],
+    "citations": [
+      "dbt_schema_drift_runbook.md",
+      "airflow_troubleshooting.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.17,
+      "generation_latency": 20.62,
+      "total_latency": 22.78
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q017",
+    "category": "dbt",
+    "user_input": "How can schema drift failures be prevented in dbt pipelines?",
+    "reference": "Use explicit column selection, source schema checks, model contracts where supported and CI tests before production deployment.",
+    "expected_sources": [
+      "dbt_schema_drift_runbook.md"
+    ],
+    "expected_abstention": false,
+    "response": "To prevent schema drift failures in dbt pipelines, consider the following strategies:\n\n1. **Use Explicit Column Selection**: Ensure that your models and source definitions are explicitly selected when running `dbt build` or `dbt run`. This helps in avoiding unintended changes to the schema.\n\n2. **Source Schema Checks**: Regularly check the actual schema of your source models against the expected schema. This can be done by comparing the schema of the source tables with the expected schema in your models.\n\n3. **Model Contracts**: Where supported, use model contracts to define the expected schema and data types of your models. This ensures that your models are built with the correct schema and data types.\n\n4. **CI/CD Integration**: Integrate data quality checks into your CI/CD pipeline. This can include running schema and data type checks before deploying the models to production.\n\n5. **Data Quality Metrics**: Maintain data quality metrics over time to monitor the health of your data. This can help in identifying issues before they become critical.\n\n6. **Monitor and Alert**: Set up alerts for failed data quality checks. This will notify you immediately when a model fails a data quality rule, allowing you to address the issue promptly.\n\nBy implementing these strategies, you can effectively prevent schema drift failures in your dbt pipelines and ensure that your models remain aligned with the expected schema and data types.",
+    "retrieved_contexts": [
+      "# dbt Schema Drift Troubleshooting Runbook\n\n## Problem\nA dbt model fails after an upstream source changes its column names or data types.\n\n## Symptoms\n- Column not found errors during dbt run.\n- Type mismatch errors in downstream models.\n- Failed schema or data quality tests.\n\n## Root Causes\n- An upstream column was renamed or removed.\n- A source column changed from integer to string.\n- The staging model expects an outdated schema.",
+      "## Resolution Steps\n1. Inspect the actual source schema and compare it with the expected schema.\n2. Identify renamed, missing, or incompatible columns.\n3. Update the staging model and source definitions after confirming the upstream contract.\n4. Run `dbt build --select stg_orders+` in a development environment.\n5. Validate downstream models before deploying the fix.\n\n## Prevention\nUse explicit column selection, source schema checks, model contracts where supported, and CI tests before production deployment.\n\n## Incident Reference\nTraining incident ID: DBT-SCHEMA-042. This is a synthetic example for RAG testing, not a real production incident.",
+      "## Troubleshooting Steps\n1. Check pipeline execution logs.\n2. Identify which data quality rule failed.\n3. Compare source and target record counts.\n4. Check null and duplicate records.\n5. Validate schema and column types.\n6. Inspect recent transformation code changes.\n\n## Prevention\n- Implement data quality checks before loading.\n- Add schema validation.\n- Monitor null and duplicate percentages.\n- Configure alerts for failed quality checks.\n- Maintain data quality metrics over time."
+    ],
+    "retrieved_sources": [
+      "dbt_schema_drift_runbook.md",
+      "dbt_schema_drift_runbook.md",
+      "data_quality_failure.md"
+    ],
+    "citations": [
+      "dbt_schema_drift_runbook.md",
+      "data_quality_failure.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.14,
+      "generation_latency": 19.9,
+      "total_latency": 22.04
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q018",
+    "category": "out_of_scope",
+    "user_input": "How do I configure Kubernetes horizontal pod autoscaling?",
+    "reference": "Insufficient information in the knowledge base to answer this question reliably.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "response": "Insufficient information in the knowledge base to answer this question reliably.",
+    "retrieved_contexts": [],
+    "retrieved_sources": [],
+    "citations": [],
+    "abstained": true,
+    "metrics": {
+      "retrieval_latency": 2.15,
+      "generation_latency": 0,
+      "total_latency": 2.15
+    },
+    "model": null,
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q019",
+    "category": "out_of_scope",
+    "user_input": "How do I configure an incremental watermark pipeline in Azure Data Factory?",
+    "reference": "Insufficient information in the knowledge base to answer this question reliably.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "response": "Insufficient information in the knowledge base to answer this question reliably.",
+    "retrieved_contexts": [],
+    "retrieved_sources": [],
+    "citations": [],
+    "abstained": true,
+    "metrics": {
+      "retrieval_latency": 2.14,
+      "generation_latency": 0,
+      "total_latency": 2.14
+    },
+    "model": null,
+    "top_k": 3,
+    "status": "success"
+  },
+  {
+    "id": "Q020",
+    "category": "out_of_scope",
+    "user_input": "What is the exact max_connections value configured on our production PostgreSQL server?",
+    "reference": "Insufficient information in the knowledge base to answer this question reliably.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "response": "The exact max_connections value configured on your production PostgreSQL server is not provided in the context.",
+    "retrieved_contexts": [
+      "# Airflow DAG Troubleshooting\n\n## PostgreSQL Connection Timeout\n\n### Problem\nAn Airflow DAG fails because it cannot establish\na connection with PostgreSQL within the configured timeout.\n\n### Possible Causes\n- PostgreSQL server is unavailable.\n- Incorrect database hostname or port.\n- Firewall blocking database traffic.\n- Connection pool exhaustion.\n- Database overloaded.\n\n### Troubleshooting\n1. Verify PostgreSQL server availability.\n2. Check hostname and port configuration.\n3. Verify firewall and network rules.\n4. Inspect PostgreSQL connection limits.\n5. Review Airflow task logs.\n\n### Prevention\n- Configure connection pooling.\n- Monitor database availability.\n- Configure appropriate connection timeouts.\n- Set up alerts for repeated failures.",
+      "# PostgreSQL Troubleshooting\n\n## Too Many Connections\n\n### Problem\nPostgreSQL rejects new connections because\nthe maximum connection limit has been reached.\n\n### Possible Causes\n- Application connection leaks.\n- Too many concurrent workers.\n- Missing connection pooling.\n- Long-running idle sessions.\n\n### Troubleshooting\n1. Inspect pg_stat_activity.\n2. Identify idle and long-running connections.\n3. Review application connection handling.\n4. Check max_connections configuration.\n5. Inspect database connection usage over time.\n\n### Prevention\n- Use PgBouncer for connection pooling.\n- Close unused connections.\n- Configure sensible pool limits.\n- Monitor active connections.",
+      "# PostgreSQL Slow Query Troubleshooting\n\n## Problem\nDatabase queries take longer than expected and affect application performance.\n\n## Symptoms\n- API response time increases.\n- Database CPU utilization increases.\n- Queries remain active for a long time.\n- Connection pool utilization increases.\n\n## Possible Causes\n- Missing indexes.\n- Inefficient joins.\n- Sequential scans on large tables.\n- Lock contention.\n- Outdated table statistics.\n- Excessive data retrieval.\n\n## Troubleshooting\n1. Identify slow queries using pg_stat_statements.\n2. Inspect query execution plans using EXPLAIN ANALYZE.\n3. Check index usage.\n4. Review join conditions.\n5. Inspect locks and blocking queries.\n6. Analyze table statistics.\n7. Optimize query structure."
+    ],
+    "retrieved_sources": [
+      "airflow_troubleshooting.md",
+      "postgresql_troubleshooting.md",
+      "postgresql_slow_query.md"
+    ],
+    "citations": [
+      "airflow_troubleshooting.md",
+      "postgresql_troubleshooting.md",
+      "postgresql_slow_query.md"
+    ],
+    "abstained": false,
+    "metrics": {
+      "retrieval_latency": 2.16,
+      "generation_latency": 3.52,
+      "total_latency": 5.68
+    },
+    "model": "qwen2.5:1.5b",
+    "top_k": 3,
+    "status": "success"
+  }
+]
