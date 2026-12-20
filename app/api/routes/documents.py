@@ -1,4 +1,6 @@
 import logging
+from fastapi import Depends
+from app.core.security import verify_api_key
 from pathlib import Path
 
 from fastapi import (
@@ -19,8 +21,10 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/documents",
-    tags=["Documents"]
+    tags=["Documents"],
+    dependencies=[Depends(verify_api_key)]
 )
+
 
 ALLOWED_EXTENSIONS = {".pdf", ".txt", ".md"}
 MAX_FILE_SIZE = 10 * 1024 * 1024

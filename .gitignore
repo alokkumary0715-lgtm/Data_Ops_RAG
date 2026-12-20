@@ -1,8 +1,25 @@
+# Python
 .venv/
+venv/
 __pycache__/
 *.pyc
-.env
-chroma_db/
-data/processed/
-monitoring/logs/
 .pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Vector database
+chroma_db/
+
+# Logs
+monitoring/logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp

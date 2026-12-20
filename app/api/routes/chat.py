@@ -1,15 +1,20 @@
 import logging
 import time
-import requests
 
+import requests
+from app.core.rate_limit import check_rate_limit
 from fastapi import APIRouter, HTTPException
+from fastapi import Depends
+from app.core.security import verify_api_key
 
 from app.api.schemas.chat import ChatRequest, ChatResponse
 from app.services.chat_service import process_chat
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(check_rate_limit)]
+)
 
 
 @router.post("/chat", response_model=ChatResponse)
